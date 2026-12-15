@@ -1,0 +1,16 @@
+@font-face{font-family:"Landing Manrope";font-style:normal;font-weight:400;font-display:swap;src:url("/landing/fonts/manrope-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Landing Manrope";font-style:normal;font-weight:500;font-display:swap;src:url("/landing/fonts/manrope-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Landing Myanmar";font-style:normal;font-weight:400;font-display:swap;src:url("/landing/fonts/noto-sans-myanmar-myanmar-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Landing Myanmar";font-style:normal;font-weight:500;font-display:swap;src:url("/landing/fonts/noto-sans-myanmar-myanmar-500-normal.woff2") format("woff2")}
+.landing-tokens {
+  --lp-paper: #f6f5ed;
+  --lp-ink: #203c2c;
+  --lp-muted: #626e5c;
+  --lp-green: #244d35;
+  --lp-lime: #deeaab;
+  --lp-gold: #c8993f;
+  --lp-line: #d9ddcf;
+  --lp-font: "Landing Manrope", "Landing Myanmar", sans-serif;
+  --lp-gutter: clamp(24px, 5vw, 88px);
+  --lp-ease: cubic-bezier(.22, 1, .36, 1);
+}
