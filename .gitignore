@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Public configuration template
+!.env.example
+# Local visual review artifacts
+/shots/

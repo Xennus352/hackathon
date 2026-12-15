@@ -1,0 +1,3030 @@
+{
+  "projectId": "6b1fa5950009d0da20b3",
+  "endpoint": "https://sgp.cloud.appwrite.io/v1",
+  "databaseId": "agrilink",
+  "vectorBackend": "database-embedding-array",
+  "embeddingModel": "intfloat/multilingual-e5-small",
+  "embeddingDimensions": 384,
+  "collections": [
+    {
+      "id": "knowledge_sync_state",
+      "name": "knowledge_sync_state",
+      "attributes": [
+        {
+          "key": "version",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [],
+      "documentSecurity": true
+    },
+    {
+      "id": "file_records",
+      "name": "file_records",
+      "attributes": [
+        {
+          "key": "ownerId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "kind",
+          "type": "string",
+          "size": 80,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "entityId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "mime",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "size",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "bucketId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "staff_profiles",
+      "name": "staff_profiles",
+      "attributes": [
+        {
+          "key": "userId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "size": 160,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "email",
+          "type": "string",
+          "size": 254,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "role",
+          "type": "string",
+          "size": 40,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "phone",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "townships",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": true
+        },
+        {
+          "key": "region",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "shopId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "active",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_userId",
+          "type": "unique",
+          "attributes": [
+            "userId"
+          ]
+        },
+        {
+          "key": "by_role",
+          "type": "key",
+          "attributes": [
+            "role"
+          ]
+        },
+        {
+          "key": "by_shopId",
+          "type": "key",
+          "attributes": [
+            "shopId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "officer_assignments",
+      "name": "officer_assignments",
+      "attributes": [
+        {
+          "key": "officerId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "township",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "region",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "responsibilities",
+          "type": "string",
+          "size": 2000,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_officerId",
+          "type": "key",
+          "attributes": [
+            "officerId"
+          ]
+        },
+        {
+          "key": "by_township",
+          "type": "key",
+          "attributes": [
+            "township"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "audit_logs",
+      "name": "audit_logs",
+      "attributes": [
+        {
+          "key": "actorId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "action",
+          "type": "string",
+          "size": 80,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "resource",
+          "type": "string",
+          "size": 80,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "resourceId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "details",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "occurredAt",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_actorId",
+          "type": "key",
+          "attributes": [
+            "actorId"
+          ]
+        },
+        {
+          "key": "by_resourceId",
+          "type": "key",
+          "attributes": [
+            "resourceId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "notifications",
+      "name": "notifications",
+      "attributes": [
+        {
+          "key": "userId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "title",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "size": 2000,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "href",
+          "type": "string",
+          "size": 255,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "read",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_userId",
+          "type": "key",
+          "attributes": [
+            "userId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "shops",
+      "name": "shops",
+      "attributes": [
+        {
+          "key": "ownerId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "size": 160,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "ownerName",
+          "type": "string",
+          "size": 160,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "phone",
+          "type": "string",
+          "size": 40,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "address",
+          "type": "string",
+          "size": 1000,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "city",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "township",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "village",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "latitude",
+          "type": "double",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "longitude",
+          "type": "double",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "openingHours",
+          "type": "string",
+          "size": 1000,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "description",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "logoId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "verificationFileIds",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": true
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_ownerId",
+          "type": "key",
+          "attributes": [
+            "ownerId"
+          ]
+        },
+        {
+          "key": "by_township",
+          "type": "key",
+          "attributes": [
+            "township"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "products",
+      "name": "products",
+      "attributes": [
+        {
+          "key": "shopId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "description",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "categoryId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "category",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "price",
+          "type": "double",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "stock",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "unit",
+          "type": "string",
+          "size": 80,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "imageIds",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": true
+        },
+        {
+          "key": "available",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "key": "approvalStatus",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_shopId",
+          "type": "key",
+          "attributes": [
+            "shopId"
+          ]
+        },
+        {
+          "key": "by_categoryId",
+          "type": "key",
+          "attributes": [
+            "categoryId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "categories",
+      "name": "categories",
+      "attributes": [
+        {
+          "key": "shopId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "description",
+          "type": "string",
+          "size": 1000,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_shopId",
+          "type": "key",
+          "attributes": [
+            "shopId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "inventory_transactions",
+      "name": "inventory_transactions",
+      "attributes": [
+        {
+          "key": "shopId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "productId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "quantity",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "reason",
+          "type": "string",
+          "size": 1000,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "batchNumber",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "expiryDate",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "key": "actorId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "orderId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_shopId",
+          "type": "key",
+          "attributes": [
+            "shopId"
+          ]
+        },
+        {
+          "key": "by_productId",
+          "type": "key",
+          "attributes": [
+            "productId"
+          ]
+        },
+        {
+          "key": "by_orderId",
+          "type": "key",
+          "attributes": [
+            "orderId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "orders",
+      "name": "orders",
+      "attributes": [
+        {
+          "key": "shopId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "reference",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "trackingHash",
+          "type": "string",
+          "size": 128,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "customerName",
+          "type": "string",
+          "size": 160,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "phone",
+          "type": "string",
+          "size": 40,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "township",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "address",
+          "type": "string",
+          "size": 1000,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "total",
+          "type": "double",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "rejectionReason",
+          "type": "string",
+          "size": 1000,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "deliveryMethod",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "notes",
+          "type": "string",
+          "size": 2000,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "idempotencyKey",
+          "type": "string",
+          "size": 64,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_shopId",
+          "type": "key",
+          "attributes": [
+            "shopId"
+          ]
+        },
+        {
+          "key": "by_reference",
+          "type": "unique",
+          "attributes": [
+            "reference"
+          ]
+        },
+        {
+          "key": "by_idempotencyKey",
+          "type": "unique",
+          "attributes": [
+            "idempotencyKey"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "order_items",
+      "name": "order_items",
+      "attributes": [
+        {
+          "key": "shopId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "orderId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "productId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "productName",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "quantity",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "unitPrice",
+          "type": "double",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_shopId",
+          "type": "key",
+          "attributes": [
+            "shopId"
+          ]
+        },
+        {
+          "key": "by_orderId",
+          "type": "key",
+          "attributes": [
+            "orderId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "crop_reports",
+      "name": "crop_reports",
+      "attributes": [
+        {
+          "key": "reportId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "township",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "city",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "village",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "latitude",
+          "type": "double",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "longitude",
+          "type": "double",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "cropType",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "imageIds",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": true
+        },
+        {
+          "key": "aiDiseasePrediction",
+          "type": "string",
+          "size": 255,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "aiConfidence",
+          "type": "double",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "aiModelVersion",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "assignedOfficerId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "officerComments",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "submittedAt",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "key": "trackingHash",
+          "type": "string",
+          "size": 128,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_township",
+          "type": "key",
+          "attributes": [
+            "township"
+          ]
+        },
+        {
+          "key": "by_assignedOfficerId",
+          "type": "key",
+          "attributes": [
+            "assignedOfficerId"
+          ]
+        },
+        {
+          "key": "by_reportId",
+          "type": "unique",
+          "attributes": [
+            "reportId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "report_comments",
+      "name": "report_comments",
+      "attributes": [
+        {
+          "key": "reportId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "authorId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "comment",
+          "type": "mediumtext",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_reportId",
+          "type": "key",
+          "attributes": [
+            "reportId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "report_assignments",
+      "name": "report_assignments",
+      "attributes": [
+        {
+          "key": "reportId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "officerId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "assignedBy",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "assignedAt",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_reportId",
+          "type": "key",
+          "attributes": [
+            "reportId"
+          ]
+        },
+        {
+          "key": "by_officerId",
+          "type": "key",
+          "attributes": [
+            "officerId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "knowledge_documents",
+      "name": "knowledge_documents",
+      "attributes": [
+        {
+          "key": "title",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "description",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "category",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "cropType",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "language",
+          "type": "string",
+          "size": 10,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "source",
+          "type": "string",
+          "size": 1000,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "publicationDate",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "key": "author",
+          "type": "string",
+          "size": 160,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "version",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "fileId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "content",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "processingLog",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "embeddingModel",
+          "type": "string",
+          "size": 255,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "embeddingDimensions",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "key": "chunkCount",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "key": "reviewedBy",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "rejectionReason",
+          "type": "string",
+          "size": 2000,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "contentHash",
+          "type": "string",
+          "size": 128,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "processingRunId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_language",
+          "type": "key",
+          "attributes": [
+            "language"
+          ]
+        },
+        {
+          "key": "by_category",
+          "type": "key",
+          "attributes": [
+            "category"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "knowledge_chunks",
+      "name": "knowledge_chunks",
+      "attributes": [
+        {
+          "key": "documentId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "documentVersion",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "runId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "position",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "text",
+          "type": "mediumtext",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "embedding",
+          "type": "double",
+          "required": true,
+          "array": true
+        },
+        {
+          "key": "embeddingModel",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "embeddingDimensions",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "language",
+          "type": "string",
+          "size": 10,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "cropType",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "category",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "source",
+          "type": "string",
+          "size": 1000,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_documentId",
+          "type": "key",
+          "attributes": [
+            "documentId"
+          ]
+        },
+        {
+          "key": "by_runId",
+          "type": "key",
+          "attributes": [
+            "runId"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "disease_knowledge",
+      "name": "disease_knowledge",
+      "attributes": [
+        {
+          "key": "name",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "burmeseName",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "scientificName",
+          "type": "string",
+          "size": 255,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "affectedCrops",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": true
+        },
+        {
+          "key": "symptoms",
+          "type": "mediumtext",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "causes",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "prevention",
+          "type": "mediumtext",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "treatment",
+          "type": "mediumtext",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "productRecommendations",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "applicationInstructions",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "safetyPrecautions",
+          "type": "mediumtext",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "references",
+          "type": "mediumtext",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "knowledge_versions",
+      "name": "knowledge_versions",
+      "attributes": [
+        {
+          "key": "syncVersion",
+          "type": "integer",
+          "required": false,
+          "min": 1,
+          "max": 2147483647
+        },
+        {
+          "key": "documentId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "documentVersion",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "runId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "action",
+          "type": "string",
+          "size": 40,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "actorId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "snapshot",
+          "type": "mediumtext",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "publishedAt",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_documentId",
+          "type": "key",
+          "attributes": [
+            "documentId"
+          ]
+        },
+        {
+          "key": "by_syncVersion",
+          "type": "key",
+          "attributes": [
+            "syncVersion"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "announcements",
+      "name": "announcements",
+      "attributes": [
+        {
+          "key": "title",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "body",
+          "type": "mediumtext",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "townships",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": true
+        },
+        {
+          "key": "category",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "publishAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "key": "expiresAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "key": "authorId",
+          "type": "string",
+          "size": 36,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "agricultural_locations",
+      "name": "agricultural_locations",
+      "attributes": [
+        {
+          "key": "name",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "region",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "city",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "township",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "village",
+          "type": "string",
+          "size": 120,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "latitude",
+          "type": "double",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "longitude",
+          "type": "double",
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_township",
+          "type": "key",
+          "attributes": [
+            "township"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "service_requests",
+      "name": "service_requests",
+      "attributes": [
+        {
+          "key": "township",
+          "type": "string",
+          "size": 120,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "subject",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "description",
+          "type": "mediumtext",
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "assignedOfficerId",
+          "type": "string",
+          "size": 36,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "contact",
+          "type": "string",
+          "size": 160,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_township",
+          "type": "key",
+          "attributes": [
+            "township"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "wards",
+      "name": "wards",
+      "attributes": [
+        {
+          "key": "ward",
+          "type": "string",
+          "size": 255,
+          "required": true,
+          "array": false
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_ward",
+          "type": "key",
+          "attributes": [
+            "ward"
+          ]
+        },
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "rate_limits",
+      "name": "rate_limits",
+      "attributes": [
+        {
+          "key": "count",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "expiresAt",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "key": "searchText",
+          "type": "string",
+          "size": 2048,
+          "required": false,
+          "array": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 40,
+          "required": false,
+          "array": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        },
+        {
+          "key": "search",
+          "type": "fulltext",
+          "attributes": [
+            "searchText"
+          ]
+        }
+      ],
+      "permissions": [],
+      "documentSecurity": true
+    },
+    {
+      "id": "farmer_profiles",
+      "name": "farmer_profiles",
+      "attributes": [
+        {
+          "key": "owner_user_id",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "recovery_code",
+          "type": "string",
+          "size": 12,
+          "required": true
+        },
+        {
+          "key": "region_id",
+          "type": "string",
+          "size": 64,
+          "required": false
+        },
+        {
+          "key": "town_id",
+          "type": "string",
+          "size": 64,
+          "required": false
+        },
+        {
+          "key": "location_source",
+          "type": "string",
+          "size": 32,
+          "required": false
+        },
+        {
+          "key": "latitude",
+          "type": "double",
+          "required": false
+        },
+        {
+          "key": "longitude",
+          "type": "double",
+          "required": false
+        },
+        {
+          "key": "updated_at",
+          "type": "string",
+          "size": 64,
+          "required": false
+        },
+        {
+          "key": "owner_token_hash",
+          "type": "string",
+          "size": 64,
+          "required": true
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_owner_user_id",
+          "type": "key",
+          "attributes": [
+            "owner_user_id"
+          ]
+        },
+        {
+          "key": "by_recovery_code",
+          "type": "unique",
+          "attributes": [
+            "recovery_code"
+          ]
+        },
+        {
+          "key": "by_region_id",
+          "type": "key",
+          "attributes": [
+            "region_id"
+          ]
+        },
+        {
+          "key": "by_town_id",
+          "type": "key",
+          "attributes": [
+            "town_id"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "observations",
+      "name": "observations",
+      "attributes": [
+        {
+          "key": "owner_user_id",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "local_id",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "crop_name",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "disease_code",
+          "type": "string",
+          "size": 128,
+          "required": false
+        },
+        {
+          "key": "disease_label",
+          "type": "string",
+          "size": 255,
+          "required": false
+        },
+        {
+          "key": "confidence",
+          "type": "double",
+          "required": false
+        },
+        {
+          "key": "notes",
+          "type": "string",
+          "size": 2000,
+          "required": false
+        },
+        {
+          "key": "region_id",
+          "type": "string",
+          "size": 64,
+          "required": false
+        },
+        {
+          "key": "town_id",
+          "type": "string",
+          "size": 64,
+          "required": false
+        },
+        {
+          "key": "created_at",
+          "type": "string",
+          "size": 64,
+          "required": true
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_owner_user_id",
+          "type": "key",
+          "attributes": [
+            "owner_user_id"
+          ]
+        },
+        {
+          "key": "by_local_id",
+          "type": "key",
+          "attributes": [
+            "local_id"
+          ]
+        },
+        {
+          "key": "by_disease_code",
+          "type": "key",
+          "attributes": [
+            "disease_code"
+          ]
+        },
+        {
+          "key": "by_region_id",
+          "type": "key",
+          "attributes": [
+            "region_id"
+          ]
+        },
+        {
+          "key": "by_town_id",
+          "type": "key",
+          "attributes": [
+            "town_id"
+          ]
+        },
+        {
+          "key": "owner_local",
+          "type": "unique",
+          "attributes": [
+            "owner_user_id",
+            "local_id"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "agro_shops",
+      "name": "agro_shops",
+      "attributes": [
+        {
+          "key": "shop_id",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "name_en",
+          "type": "string",
+          "size": 255,
+          "required": true
+        },
+        {
+          "key": "name_my",
+          "type": "string",
+          "size": 255,
+          "required": true
+        },
+        {
+          "key": "region_id",
+          "type": "string",
+          "size": 64,
+          "required": true
+        },
+        {
+          "key": "town_id",
+          "type": "string",
+          "size": 64,
+          "required": true
+        },
+        {
+          "key": "address_en",
+          "type": "string",
+          "size": 255,
+          "required": false
+        },
+        {
+          "key": "address_my",
+          "type": "string",
+          "size": 255,
+          "required": false
+        },
+        {
+          "key": "phone",
+          "type": "string",
+          "size": 64,
+          "required": false
+        },
+        {
+          "key": "latitude",
+          "type": "double",
+          "required": true
+        },
+        {
+          "key": "longitude",
+          "type": "double",
+          "required": true
+        },
+        {
+          "key": "is_verified",
+          "type": "boolean",
+          "required": false,
+          "default": true
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_shop_id",
+          "type": "unique",
+          "attributes": [
+            "shop_id"
+          ]
+        },
+        {
+          "key": "by_region_id",
+          "type": "key",
+          "attributes": [
+            "region_id"
+          ]
+        },
+        {
+          "key": "by_town_id",
+          "type": "key",
+          "attributes": [
+            "town_id"
+          ]
+        },
+        {
+          "key": "verified_location",
+          "type": "key",
+          "attributes": [
+            "is_verified",
+            "region_id",
+            "town_id"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "shop_medications",
+      "name": "shop_medications",
+      "attributes": [
+        {
+          "key": "item_id",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "shop_id",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "disease_code",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "med_name_en",
+          "type": "string",
+          "size": 255,
+          "required": true
+        },
+        {
+          "key": "med_name_my",
+          "type": "string",
+          "size": 255,
+          "required": true
+        },
+        {
+          "key": "active_ingredient",
+          "type": "string",
+          "size": 255,
+          "required": false
+        },
+        {
+          "key": "dosage_en",
+          "type": "string",
+          "size": 512,
+          "required": false
+        },
+        {
+          "key": "dosage_my",
+          "type": "string",
+          "size": 512,
+          "required": false
+        },
+        {
+          "key": "price_mmk",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "in_stock",
+          "type": "boolean",
+          "required": false,
+          "default": true
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_item_id",
+          "type": "unique",
+          "attributes": [
+            "item_id"
+          ]
+        },
+        {
+          "key": "by_shop_id",
+          "type": "key",
+          "attributes": [
+            "shop_id"
+          ]
+        },
+        {
+          "key": "by_disease_code",
+          "type": "key",
+          "attributes": [
+            "disease_code"
+          ]
+        },
+        {
+          "key": "shop_disease",
+          "type": "key",
+          "attributes": [
+            "shop_id",
+            "disease_code"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    },
+    {
+      "id": "shop_orders",
+      "name": "shop_orders",
+      "attributes": [
+        {
+          "key": "order_id",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "owner_user_id",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "recovery_code",
+          "type": "string",
+          "size": 12,
+          "required": false
+        },
+        {
+          "key": "shop_id",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "item_id",
+          "type": "string",
+          "size": 128,
+          "required": true
+        },
+        {
+          "key": "quantity",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "total_mmk",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "farmer_phone",
+          "type": "string",
+          "size": 64,
+          "required": false
+        },
+        {
+          "key": "region_id",
+          "type": "string",
+          "size": 64,
+          "required": false
+        },
+        {
+          "key": "town_id",
+          "type": "string",
+          "size": 64,
+          "required": false
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "size": 32,
+          "required": true
+        },
+        {
+          "key": "created_at",
+          "type": "string",
+          "size": 64,
+          "required": true
+        },
+        {
+          "key": "portal_order_id",
+          "type": "string",
+          "size": 36,
+          "required": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "by_order_id",
+          "type": "unique",
+          "attributes": [
+            "order_id"
+          ]
+        },
+        {
+          "key": "by_owner_user_id",
+          "type": "key",
+          "attributes": [
+            "owner_user_id"
+          ]
+        },
+        {
+          "key": "by_recovery_code",
+          "type": "key",
+          "attributes": [
+            "recovery_code"
+          ]
+        },
+        {
+          "key": "by_shop_id",
+          "type": "key",
+          "attributes": [
+            "shop_id"
+          ]
+        },
+        {
+          "key": "by_region_id",
+          "type": "key",
+          "attributes": [
+            "region_id"
+          ]
+        },
+        {
+          "key": "by_town_id",
+          "type": "key",
+          "attributes": [
+            "town_id"
+          ]
+        }
+      ],
+      "permissions": [
+        "read(\"label:superadmin\")",
+        "read(\"label:departmentadmin\")"
+      ],
+      "documentSecurity": true
+    }
+  ],
+  "buckets": [
+    {
+      "id": "agricultural-documents",
+      "extensions": [
+        "pdf",
+        "docx",
+        "txt",
+        "csv",
+        "json"
+      ],
+      "max": 10485760
+    },
+    {
+      "id": "crop-report-images",
+      "extensions": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp"
+      ],
+      "max": 5242880
+    },
+    {
+      "id": "product-images",
+      "extensions": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp"
+      ],
+      "max": 5242880
+    },
+    {
+      "id": "department-resources",
+      "extensions": [
+        "pdf",
+        "docx",
+        "txt",
+        "csv",
+        "json",
+        "jpg",
+        "png",
+        "webp"
+      ],
+      "max": 10485760
+    },
+    {
+      "id": "shop-verification-documents",
+      "extensions": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max": 5242880
+    }
+  ]
+}

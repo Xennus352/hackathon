@@ -1,0 +1,10 @@
+{
+  "name": "agrilink-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "node-appwrite": "33.0.0",
+    "zod": "4.6.7"
+  }
+}
