@@ -24,7 +24,7 @@ export function WorkspaceFlow({
     ? [
         { label: "products", icon: Package, href: "/shop/products" },
         { label: "orders", icon: ShoppingBag, href: "/shop/orders" },
-        { label: "completedOrders", icon: CheckCheck, href: "/shop/orders" },
+        { label: "confirmedOrders", icon: CheckCheck, href: "/shop/orders" },
       ]
     : [
         { label: "draft", icon: FileUp, href: "/department/knowledge-upload" },

@@ -127,26 +127,29 @@ export function Dashboard({
   const shop = portal === "shop";
   const detections = !shop && ["super_admin", "department_admin"].includes(profile.role);
   const rows = (shop ? data.orders : data.reports) || [];
+  const isSale = (row: Row) => ["confirmed", "completed"].includes(row.status || "");
+  const activityDate = (row: Row) => shop && isSale(row) ? row.$updatedAt : row.$createdAt;
   const filtered =
     days === "all"
       ? rows
       : rows.filter(
           (r) =>
-            new Date(r.$createdAt).getTime() > now - Number(days) * 86400000,
+            new Date(activityDate(r)).getTime() > now - Number(days) * 86400000,
         );
   const trends = Array.from({ length: 6 }, (_, index) => {
     const date = new Date(now);
-    date.setDate(1);
-    date.setMonth(date.getMonth() - 5 + index);
+    date.setUTCDate(1);
+    date.setUTCMonth(date.getUTCMonth() - 5 + index);
     const month = date.toISOString().slice(0, 7);
-    const matching = filtered.filter((r) => (shop && r.status === "completed" ? r.$updatedAt : r.$createdAt).startsWith(month));
+    const matching = filtered.filter((r) => activityDate(r).startsWith(month));
     return {
       name: date.toLocaleDateString(language === "my" ? "my-MM" : "en-GB", {
         month: "short",
+        timeZone: "UTC",
       }),
       value: shop
         ? matching
-            .filter((r) => r.status === "completed")
+            .filter(isSale)
             .reduce((sum, r) => sum + num(r, "total"), 0)
         : matching.length,
     };
@@ -161,9 +164,9 @@ export function Dashboard({
   const primary = shop
     ? [
         { key: "products", icon: Package, note: "available" },
-        { key: "pendingOrders", icon: ShoppingBag, note: "completedOrders" },
+        { key: "pendingOrders", icon: ShoppingBag, note: "confirmedOrders" },
         { key: "lowStock", icon: Boxes, note: "outOfStock" },
-        { key: "monthlySales", icon: CircleDollarSign, note: "completedRevenue" },
+        { key: "monthlySales", icon: CircleDollarSign, note: "confirmedRevenue" },
       ]
     : [
         { key: "reports", icon: ClipboardList, note: "receivedReports" },
@@ -177,7 +180,7 @@ export function Dashboard({
   const chartColors = theme === "dark" ? ["#b2dfbd", "#75aaa0", "#d2b47b", "#8aacc3", "#809687", "#c8d5c1"] : colors;
   const chartTooltip = { background: "var(--surface)", color: "var(--ink)", border: "1px solid var(--border)", borderRadius: 12, boxShadow: "var(--shadow)" };
   const flowCounts: [number, number, number] = shop
-    ? [data.metrics.products || 0, (data.orders || []).length, data.metrics.completedOrders || 0]
+    ? [data.metrics.products || 0, (data.orders || []).length, data.metrics.confirmedOrders || 0]
     : [(data.knowledge || []).filter(row => row.status === "draft").length, data.metrics.reviews || 0, data.metrics.published || 0];
   return (
     <div className="overview-dashboard">
@@ -250,7 +253,7 @@ export function Dashboard({
             <div className="metric-note">
               <span className="metric-note-dot" />
               {t(note)}
-              {shop && ["available", "completedOrders", "outOfStock"].includes(note) ? (
+              {shop && ["available", "confirmedOrders", "outOfStock"].includes(note) ? (
                 <strong>{number(data.metrics[note] || 0)}</strong>
               ) : null}
               <ArrowUpRight size={15} className="metric-arrow" />
