@@ -146,12 +146,8 @@ export function LandingPage() {
         <div className={styles.heroCopy}>
           <span className={styles.eyebrow}><span className={styles.smallSun}/>{content.hero.eyebrow}</span>
           <h1 id="landing-title" key={language}><span className={styles.titleLine}><span>{content.hero.title[0]}</span></span><span className={`${styles.titleLine} ${styles.titleItalic}`}><span>{content.hero.title[1]}</span></span>{language === "my" && <svg className={styles.titleFlourish} viewBox="0 0 520 44" fill="none" aria-hidden="true"><path className={styles.titleFlourishPath} d="M4 25C115 55 290-8 442 22C466 27 485 25 505 12" pathLength="1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><g className={styles.titleFlourishLeaf}><path d="M486 24C472 9 484 0 503 3C507 16 501 23 486 24Z" fill="#8fa66b"/><path d="M483 28L499 7" stroke="#536f42" strokeWidth="1.5" strokeLinecap="round"/></g></svg>}</h1>
-          <p className={styles.heroDescription}>{content.hero.description}</p>
+          <p id="purpose" className={styles.heroDescription}>{content.hero.description}</p>
           <a href="#journey" className={styles.primaryLink}>{content.labels.follow} <span><ArrowDown size={20}/></span></a>
-          <div id="purpose" className={styles.motto}>
-            <Sprout size={21}/><p lang="my">{content.motto}</p>
-            <svg viewBox="0 0 420 54" fill="none" aria-hidden="true"><path d="M3 35C80 58 239-7 362 25C399 35 409 17 399 10C386 0 368 15 385 22C397 27 409 23 417 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" pathLength="1"/></svg>
-          </div>
         </div>
         <div className={styles.heroArt}>
           <div className={styles.heroPhoto}><Image src="/fields.jpg" alt="Sunlight over cultivated fields" fill priority sizes="(max-width: 760px) 90vw, 55vw"/><div className={styles.photoLines} aria-hidden="true"/></div>
