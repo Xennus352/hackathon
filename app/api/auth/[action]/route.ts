@@ -107,7 +107,16 @@ export async function POST(
         .setEndpoint(appwriteConfig.endpoint)
         .setProject(appwriteConfig.projectId)
         .setSession(secret);
-      const jwt = await new Account(client).createJWT({ duration: 900 });
+      const jwt = await client.call(
+        "post",
+        new URL(`${appwriteConfig.endpoint}/account/jwts`),
+        {
+          "content-type": "application/json",
+          "X-Appwrite-Project": appwriteConfig.projectId,
+          "X-Appwrite-Session": secret,
+        },
+        { duration: 900 },
+      );
       return Response.json(jwt, { headers: { "Cache-Control": "no-store" } });
     }
     return Response.json(
