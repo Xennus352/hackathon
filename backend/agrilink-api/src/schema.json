@@ -2923,7 +2923,8 @@
         "docx",
         "txt",
         "csv",
-        "json"
+        "json",
+        "xlsx"
       ],
       "max": 10485760
     },

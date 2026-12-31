@@ -337,6 +337,16 @@ export function ResourcePage({
           </p>
         </div>
         <div className="heading-actions">
+          {resource.table === "knowledge_documents" ? (
+            <a
+              className="button secondary"
+              href="/samples/knowledge-upload-sample.xlsx"
+              download
+            >
+              <Download size={16} />
+              <span>{t("downloadSampleExcel")}</span>
+            </a>
+          ) : null}
           <button
             className="button secondary"
             disabled={busy || !data?.rows.length}
@@ -364,7 +374,7 @@ export function ResourcePage({
               onClick={() => setEditing("new")}
             >
               <Plus size={17} />
-              {t(section === "profile" ? "createShop" : resource.table === "knowledge_documents" ? "uploadPdf" : "add")}
+              {t(section === "profile" ? "createShop" : resource.table === "knowledge_documents" ? "uploadExcel" : "add")}
             </button>
           ) : null}
         </div>

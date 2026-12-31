@@ -154,8 +154,17 @@ export function EntityForm({
   }, [fields, options, getValues, setValue]);
   async function handleUpload(field: Field, fileList: FileList | null) {
     if (!fileList?.length) return;
-    if (field.accept?.includes(".pdf") && Array.from(fileList).some(file => !file.name.toLowerCase().endsWith(".pdf"))) {
-      setSubmitError(t("pdfRequired"));
+    const allowedExtensions = (field.accept || "")
+      .split(",")
+      .map((value) => value.trim().toLowerCase())
+      .filter((value) => value.startsWith("."));
+    if (
+      allowedExtensions.length > 0 &&
+      Array.from(fileList).some(
+        (file) => !allowedExtensions.some((ext) => file.name.toLowerCase().endsWith(ext)),
+      )
+    ) {
+      setSubmitError(t(allowedExtensions.includes(".xlsx") ? "excelRequired" : "invalidFileType"));
       return;
     }
     setSubmitError("");
@@ -227,8 +236,8 @@ export function EntityForm({
         resource.table === "knowledge_documents" &&
         !data.fileId
       ) {
-        setSubmitError(t("pdfUploadHint"));
-        toast.error(t("pdfUploadHint"));
+        setSubmitError(t("excelUploadHint"));
+        toast.error(t("excelUploadHint"));
         return;
       }
       if (resource.table === "staff_profiles") {
@@ -270,7 +279,18 @@ export function EntityForm({
               <p className="notice info-notice">{t("productStockHint")}</p>
             ) : null}
             {resource.table === "knowledge_documents" ? (
-              <p className="notice info-notice">{t("pdfUploadHint")}</p>
+              <p className="notice info-notice">
+                <span>
+                  {t("excelUploadHint")}{" "}
+                  <a
+                    className="text-link"
+                    href="/samples/knowledge-upload-sample.xlsx"
+                    download
+                  >
+                    {t("downloadSampleExcel")}
+                  </a>
+                </span>
+              </p>
             ) : null}
             {optionError ? (
               <p className="field-error" role="alert">{optionError}</p>
@@ -345,8 +365,8 @@ export function EntityForm({
                         </span>
                         <strong>{t("upload")}</strong>
                         <span>
-                          {field.accept?.includes(".pdf")
-                            ? t("pdfOnly")
+                          {field.accept?.includes(".xlsx")
+                            ? t("excelOnly")
                             : field.kind === "agricultural-documents"
                             ? t("uploadHint")
                             : "JPG, PNG, WEBP, PDF · 5 MB"}
@@ -358,7 +378,7 @@ export function EntityForm({
                           multiple={field.multiple}
                           accept={field.accept || (
                             field.kind === "agricultural-documents"
-                              ? ".pdf,.docx,.txt,.csv,.json"
+                              ? ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                               : field.kind === "shop-verification-documents"
                                 ? ".pdf,.jpg,.jpeg,.png"
                                 : ".jpg,.jpeg,.png,.webp"

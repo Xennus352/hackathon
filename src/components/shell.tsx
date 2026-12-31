@@ -52,6 +52,7 @@ const icons: Record<string, LucideIcon> = {
   products: Package,
   categories: Tags,
   inventory: Boxes,
+  "farmer-posts": Sprout,
   orders: ShoppingBag,
   customers: UsersRound,
 };
@@ -99,6 +100,7 @@ export function Shell({
               "categories",
               "inventory",
               "orders",
+              "farmer-posts",
               "customers",
             ],
           ],

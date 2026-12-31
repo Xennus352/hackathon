@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, BookOpen, Check, Leaf, MoveUpRight, Pause, Play, ScanLine, Sprout, Store, Users, Wheat } from "lucide-react";
 import { landingCopy, type LandingCopy } from "@/src/lib/landing-content";
 import { usePreferences } from "@/src/components/providers";
+import { AppDownload } from "../app-download";
 import styles from "./landing.module.css";
 
 const leafOutline = "M300 410C170 350 140 205 300 70C460 205 430 350 300 410Z";
@@ -147,7 +148,10 @@ export function LandingPage() {
           <span className={styles.eyebrow}><span className={styles.smallSun}/>{content.hero.eyebrow}</span>
           <h1 id="landing-title" key={language}><span className={styles.titleLine}><span>{content.hero.title[0]}</span></span><span className={`${styles.titleLine} ${styles.titleItalic}`}><span>{content.hero.title[1]}</span></span>{language === "my" && <svg className={styles.titleFlourish} viewBox="0 0 520 44" fill="none" aria-hidden="true"><path className={styles.titleFlourishPath} d="M4 25C115 55 290-8 442 22C466 27 485 25 505 12" pathLength="1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><g className={styles.titleFlourishLeaf}><path d="M486 24C472 9 484 0 503 3C507 16 501 23 486 24Z" fill="#8fa66b"/><path d="M483 28L499 7" stroke="#536f42" strokeWidth="1.5" strokeLinecap="round"/></g></svg>}</h1>
           <p id="purpose" className={styles.heroDescription}>{content.hero.description}</p>
-          <a href="#journey" className={styles.primaryLink}>{content.labels.follow} <span><ArrowDown size={20}/></span></a>
+          <div className={styles.heroActions}>
+            <AppDownload className={styles.download} />
+            <a href="#journey" className={styles.primaryLink}>{content.labels.follow} <span><ArrowDown size={20}/></span></a>
+          </div>
         </div>
         <div className={styles.heroArt}>
           <div className={styles.heroPhoto}><Image src="/fields.jpg" alt="Sunlight over cultivated fields" fill priority sizes="(max-width: 760px) 90vw, 55vw"/><div className={styles.photoLines} aria-hidden="true"/></div>

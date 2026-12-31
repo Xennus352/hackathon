@@ -8,6 +8,7 @@ Errors are `{error:string}`: 422 validation, 403 forbidden, 404 unavailable, 409
 | --- | --- |
 | GET /health | Real project/database/model configuration. |
 | GET /me | Authorized active user/profile. |
+| GET /produce-listings?page=1 | Active shop owners only. Returns rows and total from produce_listings, newest first, 20 per page. Includes seller_name, latitude and longitude for each post. Older deployments returning Unknown endpoint use a session-scoped table read after /me verification. Quantity is always in ပိဿာ regardless of the price unit. |
 | GET /data/:table[/:id] | Scoped rows or checked detail. Lists accept page (20/page), search, status; selected child tables accept parent. Returns rows,total. |
 | POST/PATCH/DELETE /data/:table[/:id] | Strict allowed fields; protected workflows use dedicated endpoints. |
 | POST /staff | Authorized provisioning: email, name, role, region, townships, responsibilities. Password set by recovery. |

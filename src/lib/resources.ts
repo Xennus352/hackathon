@@ -110,7 +110,7 @@ export const resources: Record<string, Resource> = {
     title: "knowledge-upload",
     columns: ["title", "language", "category", "version", "status"],
     fields: [
-      { key: "fileId", type: "file", kind: "agricultural-documents", required: true, accept: ".pdf,application/pdf" },
+      { key: "fileId", type: "file", kind: "agricultural-documents", required: true, accept: ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
       f("title", true),
       f("description", false, "textarea"),
       f("category", true),
@@ -278,6 +278,7 @@ export const shopSections = [
   "categories",
   "inventory",
   "orders",
+  "farmer-posts",
   "customers",
   "settings",
 ];

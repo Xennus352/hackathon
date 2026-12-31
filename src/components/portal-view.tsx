@@ -4,6 +4,7 @@ import type { StaffProfile } from "@/src/lib/appwrite/types";
 import { Dashboard } from "./dashboard";
 import { ResourcePage } from "./resource-page";
 import { Settings } from "./settings";
+import { FarmerPosts } from "./farmer-posts";
 import { Communities } from "./communities";
 const ProfileContext = createContext<{profile: StaffProfile; onUpdated: (profile: StaffProfile) => void} | null>(null);
 export function ProfileProvider({
@@ -34,6 +35,7 @@ export function PortalView({
         profile={profile}
       />
     );
+  if (portal === "shop" && section === "farmer-posts") return <FarmerPosts />;
   if (section === "settings") return <Settings profile={profile} onSaved={onUpdated} />;
   if (section === "farmers" || section === "customers")
     return <Communities portal={portal} />;

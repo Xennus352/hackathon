@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { usePreferences } from "./providers";
+import { AppDownload } from "./app-download";
 import { Spinner } from "./ui";
 export function Login({ reset = false }: { reset?: boolean }) {
   const { t, language, setLanguage } = usePreferences();
@@ -225,6 +226,7 @@ export function Login({ reset = false }: { reset?: boolean }) {
               {t("backToLogin")}
             </Link>
           ) : null}
+          {!reset && !recovery && <AppDownload className="button secondary login-download" />}
           <div className="login-security">
             <ShieldCheck size={18} />
             <span>{t("staffOnly")}</span>

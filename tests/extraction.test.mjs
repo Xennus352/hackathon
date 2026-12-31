@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { extract } from "../backend/agrilink-api/src/knowledge.mjs";
+import { readFileSync } from "node:fs";
 import JSZip from "jszip";
 const passage = "စပါးပင်ကို ပုံမှန်စစ်ဆေးပါ။ Inspect rice fields regularly.";
 test("TXT extraction preserves Burmese Unicode", async () =>
@@ -41,32 +42,50 @@ test("DOCX extraction reads OpenXML paragraphs with Burmese text", async () => {
   );
   assert.match(result, /စပါးပင်/);
 });
-test("PDF extraction reads text from a real PDF object stream", async () => {
-  const text =
-    "Temporary agricultural extraction verification. Inspect rice fields regularly.";
-  const stream = `BT /F1 12 Tf 72 720 Td (${text}) Tj ET`;
-  const objects = [
-    "<< /Type /Catalog /Pages 2 0 R >>",
-    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
-  ];
-  let pdf = "%PDF-1.4\n";
-  const offsets = [0];
-  for (let n = 0; n < objects.length; n++) {
-    offsets.push(Buffer.byteLength(pdf));
-    pdf += `${n + 1} 0 obj\n${objects[n]}\nendobj\n`;
-  }
-  const start = Buffer.byteLength(pdf);
-  pdf += `xref\n0 6\n0000000000 65535 f \n${offsets
-    .slice(1)
-    .map((o) => String(o).padStart(10, "0") + " 00000 n ")
-    .join(
-      "\n",
-    )}\ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${start}\n%%EOF`;
-  assert.match(
-    await extract(Buffer.from(pdf), "knowledge.pdf"),
-    /Inspect rice fields/,
+test("XLSX extraction reads shared strings, inline strings and Burmese rows", async () => {
+  const zip = new JSZip();
+  zip.file(
+    "[Content_Types].xml",
+    '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>',
+  );
+  zip.file(
+    "_rels/.rels",
+    '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+  );
+  zip.file(
+    "xl/workbook.xml",
+    '<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Knowledge" sheetId="1" r:id="rId1"/></sheets></workbook>',
+  );
+  zip.file(
+    "xl/sharedStrings.xml",
+    `<?xml version="1.0"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><si><t>${passage}</t></si></sst>`,
+  );
+  zip.file(
+    "xl/worksheets/sheet1.xml",
+    `<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="inlineStr"><is><t>Inspect &amp; treat</t></is></c></row><row r="2"><c r="A2" t="inlineStr"><is><t>စပါး</t></is></c><c r="B2"><v>42</v></c></row></sheetData></worksheet>`,
+  );
+  const result = await extract(
+    await zip.generateAsync({ type: "nodebuffer" }),
+    "knowledge.xlsx",
+  );
+  assert.match(result, /စပါးပင်/);
+  assert.match(result, /Inspect & treat/);
+  assert.match(result, /စပါး \| 42/);
+});
+
+test("Sample Excel template is extractable and keeps Burmese knowledge rows", async () => {
+  const sample = readFileSync(
+    new URL("../public/samples/knowledge-upload-sample.xlsx", import.meta.url),
+  );
+  const result = await extract(sample, "knowledge-upload-sample.xlsx");
+  assert.match(result, /crop \| problem_type \| topic/);
+  assert.match(result, /စပါးဂုတ်ကျိုးရောဂါ/);
+  assert.match(result, /ပျပိုး/);
+});
+
+test("PDF files are not accepted as knowledge sources", async () => {
+  await assert.rejects(
+    () => extract(Buffer.from("%PDF-1.4\n"), "knowledge.pdf"),
+    /Supported knowledge formats/,
   );
 });

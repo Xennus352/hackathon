@@ -44,3 +44,6 @@ next-env.d.ts
 !.env.example
 # Local visual review artifacts
 /shots/
+
+# Large local binaries
+public/app-release.apk

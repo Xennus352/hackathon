@@ -294,7 +294,7 @@ const collections = Object.entries(defs).map(([id, attrs]) => ({
 const buckets = [
   {
     id: "agricultural-documents",
-    extensions: ["pdf", "docx", "txt", "csv", "json"],
+    extensions: ["pdf", "docx", "xlsx", "txt", "csv", "json"],
     max: 10485760,
   },
   {

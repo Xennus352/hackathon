@@ -6,6 +6,8 @@ import { Status } from "./ui";
 
 const COLUMN_WIDTHS: Record<string, string> = {
   name: "220px",
+  listingGps: "170px",
+  seller_name: "150px",
   email: "240px",
   role: "170px",
   region: "130px",
@@ -77,6 +79,8 @@ const HEADER_LABELS: Record<string, string> = {
 };
 
 function renderCell(value: unknown, key: string, language: string): React.ReactNode {
+  if (key === "contact" && typeof value === "string" && /^\+?[0-9၀-၉ ()-]+$/.test(value))
+    return <a className="record-name" href={`tel:${value}`}>{value}</a>;
   if (typeof value === "boolean") return language === "my" ? (value ? "ဟုတ်" : "မဟုတ်") : (value ? "Yes" : "No");
   if (key === "confidence" && typeof value === "number") return `${(value * 100).toLocaleString(language === "my" ? "my-MM" : "en-GB", { maximumFractionDigits: 1 })}%`;
   if (key === "available") return <Status value={value ? "available" : "unavailable"} />;
@@ -101,6 +105,26 @@ function renderCell(value: unknown, key: string, language: string): React.ReactN
   }
   if (Array.isArray(value)) return value.join(", ");
   return String(value ?? "—");
+}
+
+function ListingLocation({ row }: { row: Row }) {
+  const { t } = usePreferences();
+  const { latitude, longitude } = row;
+  if (
+    typeof latitude !== "number" || !Number.isFinite(latitude) || Math.abs(latitude) > 90 ||
+    typeof longitude !== "number" || !Number.isFinite(longitude) || Math.abs(longitude) > 180
+  ) return <span className="muted">{t("locationUnavailable")}</span>;
+
+  return (
+    <a
+      className="record-name"
+      href={`https://www.google.com/maps/search/?api=1&query=${latitude}%2C${longitude}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {t("openGoogleMaps")}
+    </a>
+  );
 }
 
 export function DataTable({
@@ -199,7 +223,9 @@ export function DataTable({
                   className="p-4 text-left align-top"
                   style={{ width: COLUMN_WIDTHS[key] || "auto" }}
                 >
-                  {["name", "title", "reference"].includes(key) && onRowClick ? (
+                  {key === "listingGps" ? (
+                    <ListingLocation row={row} />
+                  ) : ["name", "title", "reference"].includes(key) && onRowClick ? (
                     <button type="button" className="record-name" onClick={() => onRowClick(row)}>
                       {String(row[key] ?? "—")}
                     </button>

@@ -1,3 +1,4 @@
+import { listProduce } from "./produce-listings.mjs";
 import { farmerApi } from "./farmer.mjs";
 import { Account, Client, TablesDB, Storage, Users, ID, Query, Permission, Role } from 'node-appwrite';
 import { InputFile } from 'node-appwrite/file';
@@ -9,6 +10,7 @@ const MODEL='intfloat/multilingual-e5-small',DIMENSIONS=384;
 
 const schema=JSON.parse(readFileSync(new URL('./schema.json',import.meta.url),'utf8'));
 const DB='agrilink',BUCKET='agricultural-documents';
+const EXCEL_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const schemas=new Map(schema.collections.map(c=>[c.id,c]));
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const adminPermissions=['read("label:superadmin")','read("label:departmentadmin")'];
@@ -100,7 +102,7 @@ export default async function handler({req,res,error:logError}){
     const validateLinkedFiles=async(table,data,old)=>{
       if(table==='products'&&data.imageIds)for(const fileId of data.imageIds){if((old?.imageIds??[]).includes(fileId)){const file=await get('file_records',id.parse(fileId));assert(file.kind==='product-images','Incorrect file category');}else await ownFile(fileId,'product-images');}
       if(table==='shops'){if(data.logoId)await ownFile(data.logoId,'product-images');for(const fileId of data.verificationFileIds??[])await ownFile(fileId,'shop-verification-documents');}
-      if(table==='knowledge_documents'&&data.fileId){const file=await ownFile(data.fileId,'agricultural-documents');assert(file.mime==='application/pdf','Knowledge documents must be PDF files',415);}
+      if(table==='knowledge_documents'&&data.fileId){const file=await ownFile(data.fileId,'agricultural-documents');assert(file.mime===EXCEL_MIME,'Knowledge documents must be Excel (.xlsx) files',415);}
     };
     const saveFile=async(file,kind,ownerId,entityId='')=>{
       const spec=schema.buckets.find(b=>b.id===kind);assert(spec,'Unknown storage category');
@@ -111,8 +113,9 @@ export default async function handler({req,res,error:logError}){
       if(image)assert(validateImage(bytes,ext),'Image signature does not match the file extension',415);
       if(ext==='pdf')assert(bytes.subarray(0,5).toString()==='%PDF-','Invalid PDF file',415);
       if(ext==='docx')assert(bytes.subarray(0,2).toString()==='PK','Invalid DOCX file',415);
+      if(ext==='xlsx')assert(bytes.subarray(0,2).toString()==='PK','Invalid Excel file',415);
       if(ext==='json')JSON.parse(bytes.toString('utf8'));
-      const mime={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',txt:'text/plain',csv:'text/csv',json:'application/json',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'}[ext];
+      const mime={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:EXCEL_MIME,txt:'text/plain',csv:'text/csv',json:'application/json',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'}[ext];
       const fileId=ID.unique();const permissions=[...adminPermissions,...(ownerId!=='anonymous'?[readIdentity(profile.role,ownerId)]:[])];
       await storage.createFile({bucketId:BUCKET,fileId,file:InputFile.fromBuffer(bytes,input.name),permissions});
       try{await create('file_records',{ownerId,kind,entityId,name:input.name,mime,size:bytes.length,bucketId:BUCKET},fileId,permissions);}catch(e){await storage.deleteFile({bucketId:BUCKET,fileId});throw e;}
@@ -220,6 +223,11 @@ export default async function handler({req,res,error:logError}){
       fail('Unknown public endpoint',404);
     }
     requireStaff();
+    if(endpointPath==='/produce-listings'){
+      assert(profile.role==='shop_owner');
+      assert(method==='GET','Farmer posts are read-only',405);
+      return res.json(await listProduce(db,DB,profile,query.page));
+    }
     if(endpointPath==='/me')return res.json({user:{id:user.$id,name:user.name,email:user.email},profile});
     if(endpointPath==='/profile'&&method==='PATCH'){
       const {currentPassword,...input}=z.object({name:text.max(128),email:z.string().trim().toLowerCase().pipe(z.email()).optional(),phone:z.string().trim().max(40).optional(),currentPassword:z.string().max(256).optional()}).strict().parse(body);
@@ -467,7 +475,7 @@ export default async function handler({req,res,error:logError}){
       }
       if(table==='knowledge_documents'){
         assert(Object.keys(data).every(k=>knowledgeWritable.includes(k)),'Use the review workflow to change publication status');assert(!old||!['published'].includes(old.status),'Only non-published knowledge can be edited');
-        assert(data.fileId||old?.fileId,'Upload a PDF source document');
+        assert(data.fileId||old?.fileId,'Upload an Excel (.xlsx) source document');
         if(!old){data.status='draft';data.version=1;}
         if(data.language)assert(['my','en'].includes(data.language),'Supported languages are my and en');
       }

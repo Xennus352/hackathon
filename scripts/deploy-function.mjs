@@ -23,6 +23,7 @@ execFileSync("tar", [
   "package.json",
   "src/main.mjs",
   "src/policy.mjs",
+  "src/produce-listings.mjs",
   "src/farmer.mjs",
   "src/schema.json",
 ]);

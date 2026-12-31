@@ -619,24 +619,10 @@ await test("Announcement publishing", async () => {
     status: "archived",
   });
 });
-function verificationPdf() {
-  const stream = "BT /F1 12 Tf 72 720 Td (Synthetic acceptance-test content. Inspect rice fields regularly. Never publish this as agricultural advice.) Tj ET";
-  const objects = [
-    "<< /Type /Catalog /Pages 2 0 R >>",
-    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
-  ];
-  let pdf = "%PDF-1.4\n";
-  const offsets = [];
-  for (const [index, object] of objects.entries()) {
-    offsets.push(Buffer.byteLength(pdf));
-    pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
-  }
-  const start = Buffer.byteLength(pdf);
-  pdf += `xref\n0 6\n0000000000 65535 f \n${offsets.map(offset => String(offset).padStart(10, "0") + " 00000 n ").join("\n")}\ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${start}\n%%EOF`;
-  return Buffer.from(pdf).toString("base64");
+function verificationXlsx() {
+  return readFileSync(
+    new URL("../public/samples/knowledge-upload-sample.xlsx", import.meta.url),
+  ).toString("base64");
 }
 await test("Document upload to real Storage", async () => {
   file = remember(
@@ -648,8 +634,8 @@ await test("Document upload to real Storage", async () => {
       {
         kind: "agricultural-documents",
         file: {
-          name: "verification.pdf",
-          content: verificationPdf(),
+          name: "verification.xlsx",
+          content: verificationXlsx(),
         },
       },
       201,

@@ -1,6 +1,9 @@
 import { NextRequest } from "next/server";
-import { ApiError, invoke } from "@/src/lib/appwrite/server";
-import { sessionClient } from "@/src/lib/appwrite/server";
+import { ApiError, invoke, sessionClient } from "@/src/lib/appwrite/server";
+import { TablesDB } from "node-appwrite";
+import { appwriteConfig } from "@/src/lib/appwrite/config";
+import type { StaffProfile } from "@/src/lib/appwrite/types";
+import { listProduce } from "@/backend/agrilink-api/src/produce-listings.mjs";
 import { requestOrigin } from "@/src/lib/request-origin";
 export const maxDuration = 300;
 async function handler(
@@ -11,7 +14,8 @@ async function handler(
     const { path } = await context.params;
     const route = `/${path.join("/")}`;
     const isPublic = path[0] === "public" || route === "/health";
-    if (!isPublic && !(await sessionClient()).secret)
+    const session = isPublic ? null : await sessionClient();
+    if (!isPublic && !session?.secret)
       return Response.json({ error: "Please sign in" }, { status: 401 });
     if (!["GET", "HEAD"].includes(request.method)) {
       const origin = request.headers.get("origin");
@@ -38,18 +42,40 @@ async function handler(
         headers: { "Cache-Control": "no-store" },
       });
     }
-    const result = await invoke(
-      `${route}${request.nextUrl.search}`,
-      request.method,
-      body,
-      { anonymous: isPublic },
-    );
+    let result;
+    try {
+      result = await invoke(
+        `${route}${request.nextUrl.search}`,
+        request.method,
+        body,
+        { anonymous: isPublic },
+      );
+    } catch (error) {
+      // Older Function deployments lack the listings route. Keep Appwrite row permissions in effect.
+      if (
+        !session ||
+        route !== "/produce-listings" ||
+        request.method !== "GET" ||
+        !(error instanceof ApiError) ||
+        error.status !== 404 ||
+        error.message !== "Unknown endpoint"
+      ) {
+        throw error;
+      }
+      const { profile } = await invoke<{ profile: StaffProfile }>("/me");
+      result = await listProduce(
+        new TablesDB(session.client),
+        appwriteConfig.databaseId,
+        profile,
+        request.nextUrl.searchParams.get("page"),
+      );
+    }
     return Response.json(result, {
       headers: { "Cache-Control": "no-store" },
     });
   } catch (error) {
     const status =
-      error instanceof ApiError
+      error instanceof Error && "status" in error && typeof error.status === "number"
         ? error.status
         : error && typeof error === "object" && "code" in error
           ? Number(error.code)

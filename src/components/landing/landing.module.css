@@ -55,3 +55,29 @@
 .landing[data-language=my] .hero h1{margin-bottom:42px}
 @media(max-width:760px){.titleFlourish{bottom:-19px;width:96%;height:34px}.landing[data-language=my] .hero h1{margin-bottom:36px}}
 @media(prefers-reduced-motion:reduce){.titleFlourishPath,.titleFlourishLeaf{animation:none!important;stroke-dashoffset:0;opacity:1;transform:none}}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 26px;
+}
+.heroActions .primaryLink { margin-top: 0; gap: 12px; }
+.landing .download {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--lp-green);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+.download small {
+  display: block;
+  font: 500 11px/1.6 var(--lp-font);
+  color: var(--lp-lime);
+}
+.landing .download:hover { background: #173c28; }
