@@ -1,10 +1,13 @@
 import { Download } from "lucide-react";
 import { usePreferences } from "./providers";
 
+const APK_URL =
+  "https://github.com/Xennus352/hackathon/releases/download/v1.0.0/app-release.apk";
+
 export function AppDownload({ className }: { className: string }) {
   const { t } = usePreferences();
   return (
-    <a href="/app-release.apk" download="Taung-Thu-Meit-Swe.apk" className={className}>
+    <a href={APK_URL} className={className}>
       <Download size={18} aria-hidden="true" />
       <span>
         {t("downloadAndroid")}
